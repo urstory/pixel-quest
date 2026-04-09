@@ -123,7 +123,7 @@
       "TILE-001",
       "ENTITY-001"
     ],
-    "status": "pending",
+    "status": "done",
     "files": [
       "frontend/src/editors/LevelEditor.tsx",
       "frontend/src/stores/levelStore.ts"
@@ -141,7 +141,7 @@
       "각 페이지 상단에 네비게이션 바가 있다"
     ],
     "depends_on": [],
-    "status": "pending",
+    "status": "done",
     "files": [
       "frontend/src/App.tsx",
       "frontend/src/components/Navbar.tsx",

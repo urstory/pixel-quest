@@ -12,7 +12,7 @@ export default function SpriteEditor() {
   const clearAllPixels = useSpriteStore((s) => s.clearAllPixels);
 
   return (
-    <div className="flex flex-col h-screen" data-testid="sprite-editor">
+    <div className="flex flex-col flex-1 overflow-hidden" data-testid="sprite-editor">
       {/* Toolbar */}
       <header className="flex items-center gap-3 px-4 py-2 bg-gray-900 border-b border-gray-700">
         <h1 className="text-white text-sm font-bold">스프라이트 에디터</h1>

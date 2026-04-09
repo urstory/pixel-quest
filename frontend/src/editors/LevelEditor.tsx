@@ -121,7 +121,7 @@ export default function LevelEditor() {
   };
 
   return (
-    <div className="flex flex-col h-screen" data-testid="level-editor">
+    <div className="flex flex-col flex-1 overflow-hidden" data-testid="level-editor">
       {/* Toolbar */}
       <header className="flex items-center gap-3 px-4 py-2 bg-gray-900 border-b border-gray-700">
         <h1 className="text-white text-sm font-bold">레벨 에디터</h1>
