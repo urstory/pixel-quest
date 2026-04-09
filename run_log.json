@@ -1,0 +1,26 @@
+[
+  {
+    "id": "PLAY-001",
+    "title": "플레이 테스트 모드",
+    "duration_sec": 494,
+    "generator_calls": 1,
+    "evaluator_result": "PASS",
+    "final_status": "done"
+  },
+  {
+    "id": "SAVE-001",
+    "title": "레벨 저장 및 불러오기",
+    "duration_sec": 348,
+    "generator_calls": 1,
+    "evaluator_result": "PASS",
+    "final_status": "done"
+  },
+  {
+    "id": "NAV-001",
+    "title": "메인 네비게이션",
+    "duration_sec": 258,
+    "generator_calls": 1,
+    "evaluator_result": "PASS",
+    "final_status": "done"
+  }
+]
