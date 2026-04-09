@@ -14,6 +14,26 @@ export interface PlacedTile {
 export const GRID_COLS = 16;
 export const GRID_ROWS = 12;
 
+export interface EntityDefinition {
+  id: string;
+  name: string;
+  color: string;
+  icon: string;
+}
+
+export interface PlacedEntity {
+  instanceId: string;
+  entityId: string;
+  x: number;
+  y: number;
+}
+
+export const ENTITY_PALETTE: EntityDefinition[] = [
+  { id: 'slime', name: '슬라임', color: '#22c55e', icon: '👾' },
+  { id: 'coin', name: '코인', color: '#eab308', icon: '🪙' },
+  { id: 'player_spawn', name: '플레이어 스폰', color: '#3b82f6', icon: '🚩' },
+];
+
 export const SPRITE_SIZE = 32;
 
 export const SPRITE_PALETTE: string[] = [

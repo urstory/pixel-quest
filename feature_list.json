@@ -53,7 +53,7 @@
       "우클릭으로 픽셀을 지울 수 있다 (투명으로)"
     ],
     "depends_on": [],
-    "status": "pending",
+    "status": "done",
     "files": [
       "frontend/src/editors/SpriteEditor.tsx",
       "frontend/src/stores/spriteStore.ts"
@@ -74,7 +74,7 @@
     "depends_on": [
       "TILE-001"
     ],
-    "status": "pending",
+    "status": "done",
     "files": [
       "frontend/src/editors/LevelEditor.tsx",
       "frontend/src/stores/entityStore.ts",
