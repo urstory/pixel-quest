@@ -7,6 +7,8 @@ interface LevelState {
   tiles: Record<string, PlacedTile>;
   selectTile: (tileId: string) => void;
   placeTile: (x: number, y: number) => void;
+  removeTile: (x: number, y: number) => void;
+  clearAllTiles: () => void;
   getTileAt: (x: number, y: number) => PlacedTile | undefined;
 }
 
@@ -34,6 +36,19 @@ export const useLevelStore = create<LevelState>((set, get) => ({
         [key]: { tileId: selectedTileId, x, y },
       },
     }));
+  },
+
+  removeTile: (x: number, y: number) => {
+    if (x < 0 || x >= GRID_COLS || y < 0 || y >= GRID_ROWS) return;
+    const key = tileKey(x, y);
+    set((state) => {
+      const { [key]: _, ...rest } = state.tiles;
+      return { tiles: rest };
+    });
+  },
+
+  clearAllTiles: () => {
+    set({ tiles: {} });
   },
 
   getTileAt: (x: number, y: number) => {

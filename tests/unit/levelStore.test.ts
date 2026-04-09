@@ -61,6 +61,45 @@ describe('levelStore', () => {
     expect(useLevelStore.getState().getTileAt(0, 0)).toBeUndefined();
   });
 
+  it('removeTile: 배치된 타일을 제거할 수 있다', () => {
+    useLevelStore.getState().selectTile('grass');
+    useLevelStore.getState().placeTile(3, 5);
+    expect(useLevelStore.getState().getTileAt(3, 5)).toBeDefined();
+
+    useLevelStore.getState().removeTile(3, 5);
+    expect(useLevelStore.getState().getTileAt(3, 5)).toBeUndefined();
+  });
+
+  it('removeTile: 빈 위치를 제거해도 오류가 발생하지 않는다', () => {
+    useLevelStore.getState().removeTile(0, 0);
+    expect(useLevelStore.getState().getTileAt(0, 0)).toBeUndefined();
+  });
+
+  it('removeTile: 범위 밖 좌표는 무시된다', () => {
+    useLevelStore.getState().selectTile('grass');
+    useLevelStore.getState().placeTile(0, 0);
+
+    useLevelStore.getState().removeTile(-1, 0);
+    useLevelStore.getState().removeTile(16, 0);
+    expect(useLevelStore.getState().getTileAt(0, 0)).toBeDefined();
+  });
+
+  it('clearAllTiles: 모든 타일이 제거된다', () => {
+    useLevelStore.getState().selectTile('grass');
+    useLevelStore.getState().placeTile(0, 0);
+    useLevelStore.getState().placeTile(1, 1);
+    useLevelStore.getState().placeTile(2, 2);
+    expect(Object.keys(useLevelStore.getState().tiles)).toHaveLength(3);
+
+    useLevelStore.getState().clearAllTiles();
+    expect(Object.keys(useLevelStore.getState().tiles)).toHaveLength(0);
+  });
+
+  it('clearAllTiles: 빈 상태에서 호출해도 오류가 발생하지 않는다', () => {
+    useLevelStore.getState().clearAllTiles();
+    expect(Object.keys(useLevelStore.getState().tiles)).toHaveLength(0);
+  });
+
   it('여러 위치에 타일을 배치할 수 있다', () => {
     useLevelStore.getState().selectTile('grass');
     useLevelStore.getState().placeTile(0, 0);

@@ -83,6 +83,50 @@ describe('LevelEditor', () => {
     expect(screen.getByTestId('cell-2-2').style.backgroundColor).not.toBe(grassColor);
   });
 
+  it('캔버스 셀 우클릭 시 해당 위치의 타일이 제거된다', () => {
+    renderEditor();
+
+    fireEvent.click(screen.getByTestId('palette-tile-grass'));
+    fireEvent.click(screen.getByTestId('cell-3-5'));
+    expect(screen.getByTestId('cell-3-5').style.backgroundColor).not.toBe('transparent');
+
+    fireEvent.contextMenu(screen.getByTestId('cell-3-5'));
+    expect(screen.getByTestId('cell-3-5').style.backgroundColor).toBe('transparent');
+  });
+
+  it('우클릭 시 브라우저 기본 컨텍스트 메뉴가 안 뜬다', () => {
+    renderEditor();
+
+    const cell = screen.getByTestId('cell-0-0');
+    const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    const prevented = !cell.dispatchEvent(event);
+    expect(prevented).toBe(true);
+  });
+
+  it('상단에 전체 초기화 버튼이 있다', () => {
+    renderEditor();
+    expect(screen.getByTestId('clear-all-button')).toBeDefined();
+    expect(screen.getByTestId('clear-all-button').textContent).toBe('전체 초기화');
+  });
+
+  it('전체 초기화 클릭 시 모든 배치된 타일이 제거된다', () => {
+    renderEditor();
+
+    fireEvent.click(screen.getByTestId('palette-tile-grass'));
+    fireEvent.click(screen.getByTestId('cell-0-0'));
+    fireEvent.click(screen.getByTestId('cell-1-1'));
+    fireEvent.click(screen.getByTestId('cell-2-2'));
+
+    expect(screen.getByTestId('cell-0-0').style.backgroundColor).not.toBe('transparent');
+    expect(screen.getByTestId('cell-1-1').style.backgroundColor).not.toBe('transparent');
+
+    fireEvent.click(screen.getByTestId('clear-all-button'));
+
+    expect(screen.getByTestId('cell-0-0').style.backgroundColor).toBe('transparent');
+    expect(screen.getByTestId('cell-1-1').style.backgroundColor).toBe('transparent');
+    expect(screen.getByTestId('cell-2-2').style.backgroundColor).toBe('transparent');
+  });
+
   it('타일 미선택 시 셀 클릭해도 배치되지 않는다', () => {
     renderEditor();
 

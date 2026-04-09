@@ -6,9 +6,24 @@ export default function LevelEditor() {
   const tiles = useLevelStore((s) => s.tiles);
   const selectTile = useLevelStore((s) => s.selectTile);
   const placeTile = useLevelStore((s) => s.placeTile);
+  const removeTile = useLevelStore((s) => s.removeTile);
+  const clearAllTiles = useLevelStore((s) => s.clearAllTiles);
 
   return (
-    <div className="flex h-screen" data-testid="level-editor">
+    <div className="flex flex-col h-screen" data-testid="level-editor">
+      {/* Toolbar */}
+      <header className="flex items-center gap-3 px-4 py-2 bg-gray-900 border-b border-gray-700">
+        <h1 className="text-white text-sm font-bold">레벨 에디터</h1>
+        <button
+          data-testid="clear-all-button"
+          onClick={clearAllTiles}
+          className="px-3 py-1 text-sm bg-red-600 hover:bg-red-700 text-white rounded transition-colors"
+        >
+          전체 초기화
+        </button>
+      </header>
+
+      <div className="flex flex-1 overflow-hidden">
       {/* Tile Palette - Left */}
       <aside
         className="w-48 bg-gray-900 p-3 flex flex-col gap-2 overflow-y-auto"
@@ -64,6 +79,10 @@ export default function LevelEditor() {
                   key={key}
                   data-testid={`cell-${x}-${y}`}
                   onClick={() => placeTile(x, y)}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    removeTile(x, y);
+                  }}
                   className="border border-gray-700 cursor-pointer hover:border-yellow-400 transition-colors"
                   style={{
                     width: 40,
@@ -76,6 +95,7 @@ export default function LevelEditor() {
           )}
         </div>
       </main>
+      </div>
     </div>
   );
 }
