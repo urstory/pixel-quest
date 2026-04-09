@@ -1,0 +1,115 @@
+[
+  {
+    "id": "TILE-001",
+    "category": "level-editor",
+    "title": "타일 팔레트에서 타일 선택 및 캔버스 배치",
+    "description": "왼쪽 팔레트에서 타일을 클릭하면 선택 상태가 되고, 캔버스에 클릭하면 해당 타일이 배치된다. 레벨 에디터 페이지의 기본 레이아웃도 포함.",
+    "acceptance_criteria": [
+      "레벨 에디터 페이지가 /editor 경로에서 렌더링된다",
+      "왼쪽에 타일 팔레트가 있고 최소 8개 타일이 표시된다",
+      "오른쪽에 16x12 그리드 캔버스가 있다",
+      "타일 클릭 시 선택 상태 시각적 표시 (테두리 하이라이트)",
+      "캔버스 셀 클릭 시 선택된 타일이 해당 위치에 배치된다",
+      "이미 타일이 있는 위치에 다시 배치하면 교체된다"
+    ],
+    "depends_on": [],
+    "status": "pending",
+    "files": ["frontend/src/editors/LevelEditor.tsx", "frontend/src/stores/levelStore.ts", "frontend/src/types/index.ts"]
+  },
+  {
+    "id": "TILE-002",
+    "category": "level-editor",
+    "title": "타일 지우기 및 전체 초기화",
+    "description": "배치된 타일을 우클릭으로 지울 수 있고, 전체 초기화 버튼으로 캔버스를 비울 수 있다.",
+    "acceptance_criteria": [
+      "캔버스 셀 우클릭 시 해당 위치의 타일이 제거된다",
+      "우클릭 시 브라우저 기본 컨텍스트 메뉴가 안 뜬다",
+      "상단에 '전체 초기화' 버튼이 있다",
+      "전체 초기화 클릭 시 모든 배치된 타일이 제거된다"
+    ],
+    "depends_on": ["TILE-001"],
+    "status": "pending",
+    "files": ["frontend/src/editors/LevelEditor.tsx", "frontend/src/stores/levelStore.ts"]
+  },
+  {
+    "id": "SPRITE-001",
+    "category": "sprite-editor",
+    "title": "스프라이트 에디터 - 픽셀 그리기",
+    "description": "32x32 픽셀 캔버스에서 색상을 선택하고 픽셀을 찍어 스프라이트를 그릴 수 있다.",
+    "acceptance_criteria": [
+      "스프라이트 에디터 페이지가 /sprite 경로에서 렌더링된다",
+      "32x32 픽셀 그리드가 표시된다",
+      "색상 팔레트에서 색상을 선택할 수 있다 (최소 16색)",
+      "그리드 셀 클릭 시 선택된 색상으로 칠해진다",
+      "우클릭으로 픽셀을 지울 수 있다 (투명으로)"
+    ],
+    "depends_on": [],
+    "status": "pending",
+    "files": ["frontend/src/editors/SpriteEditor.tsx", "frontend/src/stores/spriteStore.ts"]
+  },
+  {
+    "id": "ENTITY-001",
+    "category": "entity",
+    "title": "엔티티 배치 및 삭제",
+    "description": "레벨 에디터에서 엔티티 모드로 전환하여 적, 아이템 등의 스폰 포인트를 배치하고 삭제할 수 있다.",
+    "acceptance_criteria": [
+      "레벨 에디터 상단에 '타일 모드' / '엔티티 모드' 토글이 있다",
+      "엔티티 모드에서 왼쪽에 엔티티 목록이 표시된다 (슬라임, 코인, 플레이어 스폰)",
+      "엔티티를 선택하고 캔버스 클릭 시 스폰 포인트 아이콘이 배치된다",
+      "배치된 엔티티를 클릭하면 선택 상태가 된다",
+      "선택 상태에서 Delete 키를 누르면 삭제된다"
+    ],
+    "depends_on": ["TILE-001"],
+    "status": "pending",
+    "files": ["frontend/src/editors/LevelEditor.tsx", "frontend/src/stores/entityStore.ts", "frontend/src/types/index.ts"]
+  },
+  {
+    "id": "PLAY-001",
+    "category": "play-test",
+    "title": "플레이 테스트 모드",
+    "description": "레벨 에디터에서 '플레이' 버튼을 누르면 배치된 타일과 엔티티가 게임으로 실행된다. 키보드로 플레이어를 조작할 수 있다.",
+    "acceptance_criteria": [
+      "레벨 에디터 상단에 '플레이' 버튼이 있다",
+      "플레이 버튼 클릭 시 게임 뷰로 전환된다",
+      "배치된 타일이 게임 화면에 렌더링된다",
+      "플레이어 캐릭터가 플레이어 스폰 위치에 나타난다",
+      "좌우 화살표 키로 플레이어가 이동한다",
+      "위 화살표 키로 점프한다 (중력 적용)",
+      "타일과 충돌 처리된다 (타일 위에 서 있을 수 있다)",
+      "'에디터로 돌아가기' 버튼이 있다"
+    ],
+    "depends_on": ["TILE-001", "ENTITY-001"],
+    "status": "pending",
+    "files": ["frontend/src/engine/GameEngine.ts", "frontend/src/engine/Physics.ts", "frontend/src/editors/PlayMode.tsx", "frontend/src/stores/gameStore.ts"]
+  },
+  {
+    "id": "SAVE-001",
+    "category": "save-load",
+    "title": "레벨 저장 및 불러오기",
+    "description": "현재 레벨을 JSON으로 내보내기/가져오기 할 수 있다. 다운로드/업로드 방식.",
+    "acceptance_criteria": [
+      "레벨 에디터 상단에 '저장' 버튼이 있다",
+      "저장 클릭 시 타일맵 + 엔티티 데이터가 JSON 파일로 다운로드된다",
+      "'불러오기' 버튼이 있다",
+      "JSON 파일을 업로드하면 레벨이 복원된다 (타일 + 엔티티 모두)"
+    ],
+    "depends_on": ["TILE-001", "ENTITY-001"],
+    "status": "pending",
+    "files": ["frontend/src/editors/LevelEditor.tsx", "frontend/src/stores/levelStore.ts"]
+  },
+  {
+    "id": "NAV-001",
+    "category": "navigation",
+    "title": "메인 네비게이션",
+    "description": "홈 페이지와 각 에디터 간 라우팅. react-router 사용.",
+    "acceptance_criteria": [
+      "/ 경로에 홈 페이지가 있고 '레벨 에디터', '스프라이트 에디터' 링크가 있다",
+      "/editor 경로에 레벨 에디터가 있다",
+      "/sprite 경로에 스프라이트 에디터가 있다",
+      "각 페이지 상단에 네비게이션 바가 있다"
+    ],
+    "depends_on": [],
+    "status": "pending",
+    "files": ["frontend/src/App.tsx", "frontend/src/components/Navbar.tsx", "frontend/src/pages/Home.tsx"]
+  }
+]
