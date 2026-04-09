@@ -13,6 +13,7 @@ interface EntityState {
   clearAllEntities: () => void;
   getEntityAt: (x: number, y: number) => PlacedEntity | undefined;
   getEntitiesArray: () => PlacedEntity[];
+  setEntities: (entities: Record<string, PlacedEntity>) => void;
 }
 
 let nextId = 1;
@@ -81,5 +82,9 @@ export const useEntityStore = create<EntityState>((set, get) => ({
 
   getEntitiesArray: () => {
     return Object.values(get().entities);
+  },
+
+  setEntities: (entities: Record<string, PlacedEntity>) => {
+    set({ entities, selectedEntityId: null });
   },
 }));

@@ -1,9 +1,15 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLevelStore } from '../stores/levelStore';
 import { useEntityStore } from '../stores/entityStore';
 import { useGameStore } from '../stores/gameStore';
 import { TILE_PALETTE, ENTITY_PALETTE, GRID_COLS, GRID_ROWS } from '../types';
+import type { PlacedTile, PlacedEntity } from '../types';
 import PlayMode from './PlayMode';
+
+interface LevelData {
+  tiles: Record<string, PlacedTile>;
+  entities: Record<string, PlacedEntity>;
+}
 
 type EditorMode = 'tile' | 'entity';
 
@@ -25,8 +31,47 @@ export default function LevelEditor() {
   const selectEntity = useEntityStore((s) => s.selectEntity);
   const deleteSelectedEntity = useEntityStore((s) => s.deleteSelectedEntity);
 
+  const setTiles = useLevelStore((s) => s.setTiles);
+  const setEntities = useEntityStore((s) => s.setEntities);
+
   const isPlaying = useGameStore((s) => s.isPlaying);
   const startGame = useGameStore((s) => s.startGame);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleSave = () => {
+    const levelData: LevelData = {
+      tiles: useLevelStore.getState().tiles,
+      entities: useEntityStore.getState().entities,
+    };
+    const json = JSON.stringify(levelData, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'level.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleLoad = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const text = event.target?.result;
+      if (typeof text !== 'string') return;
+      const data: LevelData = JSON.parse(text);
+      if (data.tiles) {
+        setTiles(data.tiles);
+      }
+      if (data.entities) {
+        setEntities(data.entities);
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -104,6 +149,28 @@ export default function LevelEditor() {
             엔티티 모드
           </button>
         </div>
+        <button
+          data-testid="save-button"
+          onClick={handleSave}
+          className="px-3 py-1 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"
+        >
+          저장
+        </button>
+        <button
+          data-testid="load-button"
+          onClick={() => fileInputRef.current?.click()}
+          className="px-3 py-1 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"
+        >
+          불러오기
+        </button>
+        <input
+          ref={fileInputRef}
+          data-testid="load-file-input"
+          type="file"
+          accept=".json"
+          onChange={handleLoad}
+          className="hidden"
+        />
         <button
           data-testid="clear-all-button"
           onClick={clearAllTiles}

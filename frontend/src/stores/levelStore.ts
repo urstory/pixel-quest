@@ -10,6 +10,7 @@ interface LevelState {
   removeTile: (x: number, y: number) => void;
   clearAllTiles: () => void;
   getTileAt: (x: number, y: number) => PlacedTile | undefined;
+  setTiles: (tiles: Record<string, PlacedTile>) => void;
 }
 
 function tileKey(x: number, y: number): string {
@@ -53,5 +54,9 @@ export const useLevelStore = create<LevelState>((set, get) => ({
 
   getTileAt: (x: number, y: number) => {
     return get().tiles[tileKey(x, y)];
+  },
+
+  setTiles: (tiles: Record<string, PlacedTile>) => {
+    set({ tiles });
   },
 }));
