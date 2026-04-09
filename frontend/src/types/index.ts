@@ -14,6 +14,27 @@ export interface PlacedTile {
 export const GRID_COLS = 16;
 export const GRID_ROWS = 12;
 
+export const SPRITE_SIZE = 32;
+
+export const SPRITE_PALETTE: string[] = [
+  '#000000', // 검정
+  '#ffffff', // 흰색
+  '#ff0000', // 빨강
+  '#00ff00', // 초록
+  '#0000ff', // 파랑
+  '#ffff00', // 노랑
+  '#ff00ff', // 자홍
+  '#00ffff', // 시안
+  '#ff8800', // 주황
+  '#8800ff', // 보라
+  '#88ff00', // 라임
+  '#0088ff', // 하늘
+  '#ff0088', // 핑크
+  '#888888', // 회색
+  '#444444', // 짙은 회색
+  '#ffcc88', // 살구
+];
+
 export const TILE_PALETTE: TileDefinition[] = [
   { id: 'grass', name: '잔디', color: '#4ade80', symbol: '░' },
   { id: 'dirt', name: '흙', color: '#a3744f', symbol: '▒' },
