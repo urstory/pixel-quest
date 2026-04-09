@@ -13,6 +13,8 @@ export interface PlacedTile {
 
 export const GRID_COLS = 16;
 export const GRID_ROWS = 12;
+export const CELL_SIZE = 40;
+export const PLAYER_SIZE = 32;
 
 export interface EntityDefinition {
   id: string;

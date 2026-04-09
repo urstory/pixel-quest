@@ -1,7 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useLevelStore } from '../stores/levelStore';
 import { useEntityStore } from '../stores/entityStore';
+import { useGameStore } from '../stores/gameStore';
 import { TILE_PALETTE, ENTITY_PALETTE, GRID_COLS, GRID_ROWS } from '../types';
+import PlayMode from './PlayMode';
 
 type EditorMode = 'tile' | 'entity';
 
@@ -23,6 +25,9 @@ export default function LevelEditor() {
   const selectEntity = useEntityStore((s) => s.selectEntity);
   const deleteSelectedEntity = useEntityStore((s) => s.deleteSelectedEntity);
 
+  const isPlaying = useGameStore((s) => s.isPlaying);
+  const startGame = useGameStore((s) => s.startGame);
+
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === 'Delete' && selectedEntityId !== null) {
@@ -36,6 +41,19 @@ export default function LevelEditor() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
+
+  const handlePlay = () => {
+    const entityArray = useEntityStore.getState().getEntitiesArray().map((e) => ({
+      entityId: e.entityId,
+      x: e.x,
+      y: e.y,
+    }));
+    startGame(tiles, entityArray, GRID_COLS, GRID_ROWS);
+  };
+
+  if (isPlaying) {
+    return <PlayMode />;
+  }
 
   const handleCellClick = (x: number, y: number) => {
     if (mode === 'tile') {
@@ -92,6 +110,13 @@ export default function LevelEditor() {
           className="px-3 py-1 text-sm bg-red-600 hover:bg-red-700 text-white rounded transition-colors"
         >
           전체 초기화
+        </button>
+        <button
+          data-testid="play-button"
+          onClick={handlePlay}
+          className="px-3 py-1 text-sm bg-green-600 hover:bg-green-700 text-white rounded transition-colors ml-auto"
+        >
+          플레이
         </button>
       </header>
 

@@ -100,7 +100,7 @@
       "TILE-001",
       "ENTITY-001"
     ],
-    "status": "pending",
+    "status": "done",
     "files": [
       "frontend/src/engine/GameEngine.ts",
       "frontend/src/engine/Physics.ts",
